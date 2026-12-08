@@ -109,7 +109,8 @@ export default Cloudflare.Worker(
             HttpRouter.cors({
               allowedOrigins: ["*"],
               allowedMethods: ["GET", "POST", "DELETE", "OPTIONS"],
-              allowedHeaders: ["Content-Type"],
+              // Effect's HTTP client propagates its trace context on every request.
+              allowedHeaders: ["Content-Type", "traceparent", "b3"],
             }),
           ),
         ),

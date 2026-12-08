@@ -14,10 +14,17 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const bucket = yield* Bucket;
     const worker = yield* Worker;
+    const web = yield* Cloudflare.Website.Vite("Website", {
+      rootDir: "./web",
+      // Unknown paths such as /notes/abc serve index.html; the app's Router handles them.
+      assets: { notFoundHandling: "single-page-application" },
+      env: { VITE_API_URL: worker.url.as<string>() },
+    });
 
     return {
       bucketName: bucket.bucketName,
-      url: worker.url,
+      apiUrl: worker.url,
+      webUrl: web.url,
     };
   }),
 );
