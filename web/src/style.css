@@ -42,7 +42,11 @@ button.danger { background: var(--danger); border-color: var(--danger); }
 dialog { border: 1px solid var(--line); border-radius: 0.6rem; padding: 1.25rem 1.5rem; }
 dialog form { display: flex; gap: 0.5rem; justify-content: flex-end; }
 dialog button:not(.danger) { background: transparent; color: var(--fg); border-color: var(--line); }
-.toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: 0.5rem; width: 20rem; }
+/* The toast viewport is a native popover: reset the browser's centered, bordered popover style. */
+.toasts {
+  position: fixed; inset: auto 1rem 1rem auto; margin: 0; padding: 0; border: 0;
+  background: transparent; overflow: visible; display: grid; gap: 0.5rem; width: 20rem;
+}
 .toast { position: relative; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.4rem; padding: 0.6rem 2rem 0.6rem 0.8rem; box-shadow: 0 4px 16px #0003; transition: opacity 200ms; }
 .toast[data-type="error"] { border-left-color: var(--danger); }
 .toast p { margin: 0.2rem 0 0; }
